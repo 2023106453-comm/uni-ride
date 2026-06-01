@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniRide — Boleias para Estudantes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#22c55e;--gd:#16a34a;--gl:#dcfce7;
+  --b:#3b82f6;--bd:#1d4ed8;--bl:#dbeafe;
+  --p:#8b5cf6;--o:#f97316;
+  --t:#111827;--tm:#6b7280;--bg:#fff;--sf:#f9fafb;
+  --br:#e5e7eb;--r:12px;--rl:20px
+}
+body{font-family:'Inter',sans-serif;color:var(--t);background:var(--bg);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--br);padding:0 5%}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--g),var(--b));border-radius:10px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav-links{display:flex;gap:1.4rem;font-size:13px;font-weight:500;color:var(--tm)}
+.nav-links a:hover{color:var(--t)}
+.btn-nav{background:var(--g);color:#fff;padding:8px 20px;border-radius:8px;font-weight:600;font-size:14px;transition:background .2s}
+.btn-nav:hover{background:var(--gd)}
+
+.hero{background:linear-gradient(160deg,#f0fdf4 0%,#eff6ff 50%,#faf5ff 100%);padding:90px 5% 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(34,197,94,.15) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(59,130,246,.12) 0%,transparent 70%);border-radius:50%}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gl);color:var(--gd);font-size:13px;font-weight:600;padding:6px 14px;border-radius:50px;margin-bottom:24px;border:1px solid #bbf7d0}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15;max-width:800px;margin:0 auto 20px}
+.hero h1 span{background:linear-gradient(135deg,var(--gd),var(--b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--tm);max-width:580px;margin:0 auto 36px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.btn-primary{background:var(--g);color:#fff;padding:14px 32px;border-radius:10px;font-weight:700;font-size:16px;transition:all .2s;box-shadow:0 4px 20px rgba(34,197,94,.35)}
+.btn-primary:hover{background:var(--gd);transform:translateY(-1px)}
+.btn-secondary{background:#fff;color:var(--t);padding:14px 32px;border-radius:10px;font-weight:600;font-size:16px;border:1.5px solid var(--br);transition:all .2s}
+.btn-secondary:hover{border-color:var(--g);color:var(--gd)}
+.hero-quote{background:#fff;border:1.5px solid var(--br);border-left:4px solid var(--g);border-radius:12px;padding:18px 24px;max-width:620px;margin:0 auto 44px;text-align:left;position:relative;z-index:1}
+.hero-quote p{font-size:15px;color:var(--tm);font-style:italic;margin-bottom:8px;line-height:1.6}
+.hero-quote span{font-size:12px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.06em}
+.hero-stats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:800;color:var(--t)}
+.stat-label{font-size:13px;color:var(--tm);font-weight:500}
+
+.section{padding:80px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gd);background:var(--gl);padding:4px 12px;border-radius:50px;margin-bottom:14px}
+.section h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:14px}
+.section p.subtitle{color:var(--tm);font-size:17px;max-width:600px;line-height:1.7}
+
+/* ONDE GANHAR */
+.oportunidades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.op-card{background:#fff;border:1.5px solid var(--br);border-radius:var(--r);padding:28px 24px;transition:all .2s}
+.op-card:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.op-icon{font-size:34px;margin-bottom:16px}
+.op-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.op-card p{font-size:13px;color:var(--tm);line-height:1.6;margin-bottom:12px}
+.op-tags{display:flex;flex-wrap:wrap;gap:6px}
+.op-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:50px;background:var(--sf);color:var(--tm);border:1px solid var(--br)}
+.op-example{margin-top:14px;font-size:13px;color:var(--gd);font-weight:600;background:var(--gl);padding:8px 12px;border-radius:8px;font-style:italic}
+
+/* COMPARAÇÃO TEMPO */
+.compare-box{background:#fff;border:1.5px solid var(--br);border-radius:var(--rl);padding:36px;margin-top:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center}
+.compare-item{text-align:center;padding:20px 28px;border-radius:var(--r);min-width:140px}
+.ci-bad{background:#fef2f2;border:1.5px solid #fecaca}
+.ci-good{background:var(--gl);border:1.5px solid #bbf7d0}
+.compare-item .ci-val{font-size:32px;font-weight:800}
+.ci-bad .ci-val{color:#dc2626}
+.ci-good .ci-val{color:var(--gd)}
+.compare-item .ci-lbl{font-size:13px;color:var(--tm);margin-top:4px}
+.compare-arrow{font-size:28px;color:var(--tm)}
+.compare-msg{font-size:14px;color:var(--tm);text-align:center;margin-top:20px;width:100%;font-style:italic}
+.compare-msg strong{color:var(--gd)}
+
+/* JOBS */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.job-card{background:#fff;border:1.5px solid var(--br);border-radius:var(--r);padding:26px 22px}
+.job-type{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px;margin-bottom:12px}
+.jf{background:#dbeafe;color:#1e40af}
+.je{background:#fce7f3;color:#9d174d}
+.js{background:#fef3c7;color:#92400e}
+.job-card .qm{font-size:13px;color:var(--tm);font-style:italic;background:var(--sf);border-radius:8px;padding:10px 14px;margin:10px 0;border-left:3px solid var(--br);line-height:1.6}
+.job-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.job-card p{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* JOB STORIES */
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:44px}
+.story-card{border-radius:var(--rl);padding:32px 28px}
+.story-passageiro{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #bbf7d0}
+.story-condutor{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe}
+.story-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.story-passageiro .story-label{color:var(--gd)}
+.story-condutor .story-label{color:var(--bd)}
+.story-pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:50px;margin-right:4px;margin-bottom:6px}
+.sp-g{background:var(--gl);color:var(--gd)}
+.sp-b{background:var(--bl);color:var(--bd)}
+
+/* 4 FORÇAS */
+.forces-bg{background:var(--sf)}
+.forces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:44px}
+.force-card{border-radius:var(--r);padding:24px 20px;border:1.5px solid transparent}
+.fc-push{background:#fff7ed;border-color:#fed7aa}
+.fc-pull{background:#f0fdf4;border-color:#bbf7d0}
+.fc-anx{background:#fef2f2;border-color:#fecaca}
+.fc-hab{background:#f5f3ff;border-color:#ddd6fe}
+.force-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.fc-push .force-label{color:#ea580c}
+.fc-pull .force-label{color:var(--gd)}
+.fc-anx .force-label{color:#dc2626}
+.fc-hab .force-label{color:#7c3aed}
+.force-card h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.force-card ul{list-style:none}
+.force-card ul li{font-size:13px;color:var(--tm);padding:4px 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.force-card ul li:last-child{border-bottom:none}
+.force-card ul li::before{content:'→';font-size:11px;margin-top:2px;flex-shrink:0}
+.fc-push li::before{color:#ea580c}
+.fc-pull li::before{color:var(--gd)}
+.fc-anx li::before{color:#dc2626}
+.fc-hab li::before{color:#7c3aed}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:44px}
+.feature-card{background:#fff;border:1.5px solid var(--br);border-radius:var(--r);padding:28px 22px;transition:all .2s}
+.feature-card:hover{border-color:var(--g);transform:translateY(-2px);box-shadow:0 8px 25px rgba(34,197,94,.12)}
+.fi{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.feature-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.feature-card p{font-size:13px;color:var(--tm);line-height:1.6}
+.fi-tag{font-size:12px;color:var(--gd);font-weight:600;margin-top:10px;background:var(--gl);padding:4px 10px;border-radius:6px;display:inline-block}
+
+/* MODELOS DE NEGÓCIO */
+.modelos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.modelo-card{border-radius:var(--r);padding:28px 24px;border:1.5px solid transparent}
+.mc-1{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0}
+.mc-2{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe}
+.mc-3{background:linear-gradient(135deg,#faf5ff,#ede9fe);border-color:#ddd6fe}
+.modelo-card .mc-icon{font-size:32px;margin-bottom:14px}
+.modelo-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.modelo-card p{font-size:13px;color:var(--tm);line-height:1.6;margin-bottom:12px}
+.modelo-card .mc-example{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;display:inline-block}
+.mc-1 .mc-example{background:#dcfce7;color:var(--gd)}
+.mc-2 .mc-example{background:#dbeafe;color:var(--bd)}
+.mc-3 .mc-example{background:#ede9fe;color:#6d28d9}
+
+/* VALIDAÇÃO */
+.val-table{width:100%;border-collapse:collapse;margin-top:44px;font-size:14px}
+.val-table th{background:var(--sf);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--tm);padding:12px 16px;text-align:left;border-bottom:2px solid var(--br)}
+.val-table td{padding:14px 16px;border-bottom:1px solid var(--br);vertical-align:top;line-height:1.6}
+.val-table tr:hover td{background:#fafafa}
+.badge-v{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px}
+.bv{background:#dcfce7;color:#15803d}
+.ba{background:#fef3c7;color:#92400e}
+
+/* PREÇO */
+.price-bg{background:linear-gradient(160deg,#f0fdf4,#eff6ff)}
+.price-card{background:#fff;border:2px solid var(--g);border-radius:var(--rl);padding:40px 36px;max-width:520px;margin:44px auto 0;text-align:center}
+.price-badge{display:inline-block;background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:50px;margin-bottom:20px}
+.price-main{font-size:48px;font-weight:800;color:var(--t);margin-bottom:4px}
+.price-sub{font-size:14px;color:var(--tm);margin-bottom:24px}
+.price-compare{display:flex;justify-content:center;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.pv{text-align:center;padding:14px 20px;border-radius:10px;min-width:110px}
+.pv.bad{background:#fef2f2}
+.pv.good{background:var(--gl)}
+.pv .val{font-size:22px;font-weight:800}
+.pv.bad .val{color:#dc2626}
+.pv.good .val{color:var(--gd)}
+.pv .lbl{font-size:12px;color:var(--tm);margin-top:2px}
+.price-insight{font-size:13px;color:var(--tm);font-style:italic;background:var(--sf);border-radius:8px;padding:12px 16px;border-left:3px solid var(--g);text-align:left}
+
+/* STEPS */
+.steps-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:44px;background:var(--sf);border-radius:var(--rl);overflow:hidden;border:1.5px solid var(--br)}
+.step-item{padding:36px 28px;border-right:1px solid var(--br)}
+.step-item:last-child{border-right:none}
+.step-num{font-size:32px;margin-bottom:14px}
+.step-item h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.step-item p{font-size:14px;color:var(--tm);line-height:1.7}
+
+/* TESTEMUNHOS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:44px}
+.test-card{background:#fff;border-radius:var(--r);padding:28px 24px;border:1px solid var(--br)}
+.stars{color:#f59e0b;font-size:14px;margin-bottom:14px}
+.test-card p{font-size:14px;color:var(--tm);line-height:1.7;font-style:italic;margin-bottom:18px}
+.test-author{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.author-info strong{font-size:14px;font-weight:700;display:block}
+.author-info span{font-size:12px;color:var(--tm)}
+
+.cta-section{background:linear-gradient(135deg,var(--gd),var(--bd));padding:80px 5%;text-align:center;color:#fff}
+.cta-section h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;margin-bottom:16px}
+.cta-section p{font-size:17px;opacity:.85;max-width:500px;margin:0 auto 36px}
+.btn-white{background:#fff;color:var(--gd);padding:14px 36px;border-radius:10px;font-weight:700;font-size:16px;transition:all .2s;display:inline-block}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+footer{background:#111827;color:#9ca3af;padding:48px 5% 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:40px}
+.footer-logo{font-weight:800;font-size:18px;color:#fff;display:flex;align-items:center;gap:10px}
+.fli{width:32px;height:32px;background:linear-gradient(135deg,var(--g),var(--b));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.fli svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.footer-desc{font-size:13px;margin-top:8px;max-width:240px;line-height:1.7}
+.footer-links h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li a{font-size:13px;color:#9ca3af;transition:color .2s}
+.footer-links li a:hover{color:var(--g)}
+.footer-bottom{border-top:1px solid #1f2937;padding-top:24px;font-size:12px;text-align:center}
+
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero-stats{gap:20px}
+  .steps-row{grid-template-columns:1fr}
+  .step-item{border-right:none;border-bottom:1px solid var(--br)}
+  .step-item:last-child{border-bottom:none}
+  .compare-arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><circle cx="20" cy="16" r="1"/></svg>
+      </div>
+      UniRide
+    </div>
+    <div class="nav-links">
+      <a href="#oportunidade">Diferencial</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#forcas">4 Forças</a>
+      <a href="#solucao">Solução</a>
+      <a href="#modelos">Negócio</a>
+      <a href="#validacao">Validação</a>
+    </div>
+    <a href="#cta" class="btn-nav">Juntar-me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎓 Rede de mobilidade universitária segura</div>
+  <h1>Chega mais rápido,<br><span>com colegas de confiança</span></h1>
+  <p>A UniRide liga estudantes que fazem o mesmo trajeto. Mais rápido que o autocarro, muito mais barato que o Uber — e só com pessoas da tua universidade.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">🚀 Quero uma boleia</a>
+    <a href="#oportunidade" class="btn-secondary">Ver como funciona</a>
+  </div>
+  <div class="hero-quote">
+    <p>"Estava uma chuva torrencial, o autocarro passou sem parar e eu tinha um teste à primeira hora. Naquele momento estava disposto a pagar o que fosse — mas o Uber custava 15€."</p>
+    <span>— Estudante entrevistado, 2025 · Trigger moment real identificado nas entrevistas JTBD</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">~15€</div><div class="stat-label">Uber em hora de ponta</div></div>
+    <div class="stat"><div class="stat-num">2–3€</div><div class="stat-label">Boleia UniRide</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Estudantes verificados</div></div>
+    <div class="stat"><div class="stat-num">+1h</div><div class="stat-label">Poupada por dia</div></div>
+  </div>
+</section>
+
+<!-- ONDE A UNIRIDE GANHA -->
+<section class="section" id="oportunidade">
+  <div class="section-inner">
+    <div class="section-tag">O Nosso Diferencial</div>
+    <h2>Onde a UniRide ganha</h2>
+    <p class="subtitle">Não competimos com os transportes públicos — resolvemos o que eles não conseguem resolver. Estas são as nossas quatro vantagens competitivas reais.</p>
+    <div class="oportunidades-grid">
+      <div class="op-card">
+        <div class="op-icon">🗺️</div>
+        <h3>Os trajetos que o metro não resolve</h3>
+        <p>Zonas suburbanas, último quilómetro, viagens entre cidades, horários noturnos — há milhares de estudantes que os transportes públicos simplesmente não chegam.</p>
+        <div class="op-tags">
+          <span class="op-tag">Último quilómetro</span>
+          <span class="op-tag">Zonas suburbanas</span>
+          <span class="op-tag">Horários noturnos</span>
+          <span class="op-tag">Inter-cidades</span>
+        </div>
+        <div class="op-example">💡 "Metro até Gaia + boleia UniRide até casa."</div>
+      </div>
+      <div class="op-card">
+        <div class="op-icon">🔒</div>
+        <h3>Segurança que a Uber não tem</h3>
+        <p>A Uber é "qualquer pessoa". A UniRide é apenas estudantes verificados pelo e-mail universitário, com perfis ligados à faculdade e avaliações reais entre colegas.</p>
+        <div class="op-tags">
+          <span class="op-tag">Email institucional</span>
+          <span class="op-tag">Perfil verificado</span>
+          <span class="op-tag">Avaliações</span>
+          <span class="op-tag">Comunidade fechada</span>
+        </div>
+        <div class="op-example">💡 "Uma rede de mobilidade universitária segura."</div>
+      </div>
+      <div class="op-card">
+        <div class="op-icon">⚡</div>
+        <h3>Ganhar tempo, não só dinheiro</h3>
+        <p>Com transportes cada vez mais acessíveis, o verdadeiro diferencial é a rapidez. Um estudante pode preferir pagar 2–3€ para ganhar uma hora do seu dia.</p>
+        <div class="op-tags">
+          <span class="op-tag">Rapidez</span>
+          <span class="op-tag">Conforto</span>
+          <span class="op-tag">Flexibilidade</span>
+          <span class="op-tag">Sem transbordos</span>
+        </div>
+        <div class="op-example">💡 "Metro = 1h20 · UniRide = 25 minutos"</div>
+      </div>
+      <div class="op-card">
+        <div class="op-icon">🎓</div>
+        <h3>Mais do que transporte — comunidade</h3>
+        <p>Grupos por curso, viagens para festas académicas, regresso a casa ao fim de semana. A UniRide transforma a deslocação numa experiência social universitária.</p>
+        <div class="op-tags">
+          <span class="op-tag">Grupos por curso</span>
+          <span class="op-tag">Festas académicas</span>
+          <span class="op-tag">Eventos</span>
+          <span class="op-tag">Fins de semana</span>
+        </div>
+        <div class="op-example">💡 "A app que liga colegas, não só viagens."</div>
+      </div>
+    </div>
+
+    <!-- Comparação tempo -->
+    <div class="compare-box">
+      <div class="compare-item ci-bad">
+        <div class="ci-val">1h20</div>
+        <div class="ci-lbl">🚇 Metro + autocarro</div>
+      </div>
+      <div class="compare-arrow">→</div>
+      <div class="compare-item ci-good">
+        <div class="ci-val">25 min</div>
+        <div class="ci-lbl">🚗 UniRide com colegas</div>
+      </div>
+      <p class="compare-msg">Um estudante que ganha <strong>1 hora por dia</strong> está disposto a pagar 2–3€ por essa viagem — mesmo que o passe seja gratuito.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="section" style="background:var(--sf)" id="jobs">
+  <div class="section-inner">
+    <div class="section-tag">Identificação do Job — JTBD</div>
+    <h2>O que os estudantes realmente precisam</h2>
+    <p class="subtitle">Com base nas entrevistas realizadas com a metodologia Jobs-to-be-Done, identificámos os jobs funcionais, emocionais e sociais que motivam a mudança de comportamento.</p>
+    <div class="jobs-grid">
+      <div class="job-card">
+        <span class="job-type jf">Funcional</span>
+        <h3>Chegar a horas sem gastar muito</h3>
+        <div class="qm">"O preço e o horário são o que procuro primeiro. Se for muito caro, volto para o autocarro."</div>
+        <p>O estudante precisa de uma alternativa fiável e económica — não quer depender de transportes imprevisíveis nem pagar tarifas dinâmicas em dias de crise.</p>
+      </div>
+      <div class="job-card">
+        <span class="job-type je">Emocional</span>
+        <h3>Chegar produtivo e sem stress</h3>
+        <div class="qm">"Cheguei muito mais produtivo. Em vez de chegar exausto da confusão do autocarro, cheguei pronto para a aula."</div>
+        <p>A viagem não é só logística — é o estado de espírito com que o estudante entra na sala. Chegar tranquilo impacta diretamente o desempenho académico.</p>
+      </div>
+      <div class="job-card">
+        <span class="job-type js">Social</span>
+        <h3>Confiar em quem partilha a viagem</h3>
+        <div class="qm">"Já ouvi falar de grupos de WhatsApp, mas nunca entrei porque não conheço as pessoas e tenho receio de ficar pendurado."</div>
+        <p>O estudante quer sentir que pertence a uma comunidade segura — onde quem conduz partilha o mesmo contexto académico e pode ser responsabilizado.</p>
+      </div>
+      <div class="job-card">
+        <span class="job-type js">Social</span>
+        <h3>Ter um plano B garantido</h3>
+        <div class="qm">"O que quase me impediu? O medo de a pessoa não aparecer a horas e eu não ter um Plano B."</div>
+        <p>A incerteza é o maior inimigo da adoção. O estudante precisa de saber que, mesmo que algo falhe, não fica abandonado sem alternativa.</p>
+      </div>
+    </div>
+
+    <!-- Job Stories -->
+    <div style="margin-top:48px">
+      <div class="section-tag">Job Stories</div>
+      <h2 style="margin-top:14px">As histórias que definem o produto</h2>
+      <p class="subtitle">Formuladas a partir das entrevistas reais, estas Job Stories guiam todas as decisões de produto da UniRide.</p>
+      <div class="stories-grid">
+        <div class="story-card story-passageiro">
+          <div class="story-label">🟢 Job Story do Passageiro — Eficiência e Custo</div>
+          <p style="font-size:14px;line-height:1.9;color:var(--t)">
+            <span class="story-pill sp-g">Quando</span> estou atrasado para uma aula importante e percebo que o autocarro vai demorar mais 20 minutos,<br><br>
+            <span class="story-pill sp-g">Quero</span> encontrar rapidamente um colega que vá fazer o mesmo trajeto de carro,<br><br>
+            <span class="story-pill sp-g">Para que</span> consiga chegar à universidade a tempo, confortável e pagando menos do que num Uber.
+          </p>
+        </div>
+        <div class="story-card story-condutor">
+          <div class="story-label">🔵 Job Story do Condutor — Redução de Custos</div>
+          <p style="font-size:14px;line-height:1.9;color:var(--t)">
+            <span class="story-pill sp-b">Quando</span> chega o final do mês e sinto o peso das despesas com combustível e estacionamento,<br><br>
+            <span class="story-pill sp-b">Quero</span> oferecer os lugares vazios do meu carro a outros estudantes da minha faculdade,<br><br>
+            <span class="story-pill sp-b">Para que</span> possa partilhar os custos com pessoas de confiança e reduzir o meu esforço financeiro diário.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FORÇAS -->
+<section class="section forces-bg" id="forcas">
+  <div class="section-inner">
+    <div class="section-tag">Mapa das 4 Forças</div>
+    <h2>O que empurra e puxa os estudantes</h2>
+    <p class="subtitle">Mapeámos as quatro forças que influenciam a decisão de mudar de transporte, validando os pressupostos do nosso BMC.</p>
+    <div class="forces-grid">
+      <div class="force-card fc-push">
+        <div class="force-label">🔴 Push — Insatisfação atual</div>
+        <h3>O que empurra para fora</h3>
+        <ul>
+          <li>Autocarro cheio em dias de chuva torrencial</li>
+          <li>Combinação de atraso + teste = momento de rutura</li>
+          <li>Uber com tarifa dinâmica (~15€ em hora de ponta)</li>
+          <li>2h de viagem com vários transbordos</li>
+          <li>Aulas em horários noturnos sem transporte</li>
+        </ul>
+      </div>
+      <div class="force-card fc-pull">
+        <div class="force-label">🟢 Pull — Atração pela UniRide</div>
+        <h3>O que atrai para a solução</h3>
+        <ul>
+          <li>Colegas chegam descansados e secos de carro</li>
+          <li>2–3€ por viagem vs 15€ de Uber</li>
+          <li>Comunidade fechada de estudantes verificados</li>
+          <li>Ganhar 1h por dia no trajeto</li>
+          <li>Partilha de despesas direta e transparente</li>
+        </ul>
+      </div>
+      <div class="force-card fc-anx">
+        <div class="force-label">🔴 Ansiedade — Medos do novo</div>
+        <h3>O que trava a mudança</h3>
+        <ul>
+          <li>Condutor não aparecer a horas</li>
+          <li>Não ter Plano B em situação urgente</li>
+          <li>Dar boleia a alguém desconhecido</li>
+          <li>Desvio de rota para recolher passageiro</li>
+          <li>Aprender a usar uma nova app</li>
+        </ul>
+      </div>
+      <div class="force-card fc-hab">
+        <div class="force-label">🟣 Hábito — Lealdade ao status quo</div>
+        <h3>O que mantém no presente</h3>
+        <ul>
+          <li>Passe mensal já está pago ("custo fixo")</li>
+          <li>Grupos informais de WhatsApp já existem</li>
+          <li>Preferência por viajar sozinho (condutores)</li>
+          <li>Só muda quando a dor é insuportável</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="section" id="solucao">
+  <div class="section-inner">
+    <div class="section-tag">A Solução — Blue Ocean</div>
+    <h2>A UniRide responde a cada força</h2>
+    <p class="subtitle">Cada funcionalidade foi desenhada para eliminar ansiedades, reforçar a atração e superar os hábitos — alinhada com o Four Actions Framework.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="fi" style="background:#dcfce7">🔒</div>
+        <h3>Comunidade 100% verificada</h3>
+        <p>Só estudantes com e-mail institucional. A confiança vem do contexto académico partilhado.</p>
+        <span class="fi-tag">↳ Cria: segurança sem precedente</span>
+      </div>
+      <div class="feature-card">
+        <div class="fi" style="background:#dbeafe">💰</div>
+        <h3>Custo transparente por viagem</h3>
+        <p>Taxa de serviço de 0,50€–1€ + partilha de combustível. Sempre muito abaixo do Uber, mesmo em horas de ponta.</p>
+        <span class="fi-tag">↳ Eleva: acessibilidade de preço</span>
+      </div>
+      <div class="feature-card">
+        <div class="fi" style="background:#fce7f3">🔔</div>
+        <h3>Plano B automático</h3>
+        <p>Se o condutor cancelar a menos de 30 min, a app sugere automaticamente alternativas disponíveis na área.</p>
+        <span class="fi-tag">↳ Elimina: medo de ficar sem opção</span>
+      </div>
+      <div class="feature-card">
+        <div class="fi" style="background:#fef3c7">⭐</div>
+        <h3>Sistema de reputação</h3>
+        <p>Avaliações após cada viagem criam responsabilidade mútua entre condutores e passageiros.</p>
+        <span class="fi-tag">↳ Eleva: confiança e fiabilidade</span>
+      </div>
+      <div class="feature-card">
+        <div class="fi" style="background:#ede9fe">📱</div>
+        <h3>Chat integrado</h3>
+        <p>Combina ponto de encontro e hora diretamente na app. Sem grupos de WhatsApp informais.</p>
+        <span class="fi-tag">↳ Reduz: fricção na coordenação</span>
+      </div>
+      <div class="feature-card">
+        <div class="fi" style="background:#ecfdf5">🌱</div>
+        <h3>Impacto ambiental</h3>
+        <p>Menos carros na estrada, menos emissões. Argumento forte para parcerias com universidades.</p>
+        <span class="fi-tag">↳ Cria: valor social e ambiental</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section" style="background:var(--sf)">
+  <div class="section-inner">
+    <div class="section-tag">Como Funciona</div>
+    <h2>Três passos simples</h2>
+    <p class="subtitle">Em menos de 2 minutos já tens a tua primeira boleia marcada.</p>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num">1️⃣</div>
+        <h3>Regista-te com o e-mail universitário</h3>
+        <p style="font-size:14px;color:var(--tm);line-height:1.7">Verificação instantânea com o teu e-mail institucional. Só estudantes entram — a segurança começa aqui.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2️⃣</div>
+        <h3>Publica ou encontra uma boleia</h3>
+        <p style="font-size:14px;color:var(--tm);line-height:1.7">Condutor? Publica o trajeto e horário. Passageiro? Pesquisa boleias perto de ti com um clique.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3️⃣</div>
+        <h3>Viaja, partilha e avalia</h3>
+        <p style="font-size:14px;color:var(--tm);line-height:1.7">Combina o ponto de encontro pelo chat. Os custos dividem-se automaticamente. Avalia no fim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS DE NEGÓCIO -->
+<section class="section" id="modelos">
+  <div class="section-inner">
+    <div class="section-tag">Modelo de Negócio</div>
+    <h2>Como a UniRide cria e captura valor</h2>
+    <p class="subtitle">Três fontes de receita complementares, desenhadas para escalar com a comunidade universitária.</p>
+    <div class="modelos-grid">
+      <div class="modelo-card mc-1">
+        <div class="mc-icon">💸</div>
+        <h3>Comissão por viagem</h3>
+        <p>A UniRide retém uma pequena percentagem de cada boleia realizada na plataforma. Simples, escalável e alinhado com o uso real.</p>
+        <span class="mc-example">Ex: boleia de 3€ → UniRide retém 0,30€</span>
+      </div>
+      <div class="modelo-card mc-2">
+        <div class="mc-icon">⭐</div>
+        <h3>Subscrição Premium</h3>
+        <p>Plano mensal para estudantes que querem mais: prioridade nas boleias, reservas automáticas e filtros avançados por curso ou horário.</p>
+        <span class="mc-example">Ex: 2–4€/mês para utilizadores frequentes</span>
+      </div>
+      <div class="modelo-card mc-3">
+        <div class="mc-icon">🏫</div>
+        <h3>Parcerias Universitárias</h3>
+        <p>As faculdades beneficiam de menos trânsito, menos necessidade de estacionamento e mais sustentabilidade. A UniRide propõe-se como parceira institucional.</p>
+        <span class="mc-example">Ex: integração no portal do estudante</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALIDAÇÃO -->
+<section class="section" style="background:var(--sf)" id="validacao">
+  <div class="section-inner">
+    <div class="section-tag">Validação — BMC vs. Entrevistas</div>
+    <h2>O que as entrevistas confirmaram</h2>
+    <p class="subtitle">Tabela de validação dos pressupostos do Canvas do Modelo de Negócio com os insights reais das entrevistas realizadas.</p>
+    <div style="overflow-x:auto;margin-top:44px">
+      <table class="val-table">
+        <thead>
+          <tr>
+            <th style="width:36%">Pressuposto do BMC</th>
+            <th style="width:36%">O que a entrevista revelou</th>
+            <th style="width:14%">Estado</th>
+            <th style="width:14%">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Confiança / Segurança</strong><br><span style="font-size:12px;color:var(--tm)">Os estudantes sentem-se seguros por saber que o condutor é da mesma universidade.</span></td>
+            <td style="font-size:13px;color:var(--tm)">"Com certeza. Dá uma sensação de comunidade e segurança. Se acontecer algum problema, sei que é mais fácil de reportar ou confiar." — Entrevistado</td>
+            <td><span class="badge-v bv">✓ Validado</span></td>
+            <td style="font-size:12px;color:var(--tm)">Manter como pilar central da proposta de valor</td>
+          </tr>
+          <tr>
+            <td><strong>Proposta de Valor — Preço</strong><br><span style="font-size:12px;color:var(--tm)">Os passageiros pagam um valor que cubra os custos do condutor, desde que seja mais barato que um TVDE.</span></td>
+            <td style="font-size:13px;color:var(--tm)">"Estaria disposto a pagar 0,50€ ou 1€ por viagem, desde que o valor total da boleia continuasse a ser mais barato que um TVDE." — Entrevistado</td>
+            <td><span class="badge-v bv">✓ Validado</span></td>
+            <td style="font-size:12px;color:var(--tm)">Taxa de serviço de 0,50€–1€ confirmada pelo mercado</td>
+          </tr>
+          <tr>
+            <td><strong>Segmento — Condutores</strong><br><span style="font-size:12px;color:var(--tm)">Os condutores aceitam desviar-se ligeiramente da rota em troca de partilha de despesas.</span></td>
+            <td style="font-size:13px;color:var(--tm)">Pressuposto ainda não totalmente validado. Identificado como o risco mais elevado do modelo.</td>
+            <td><span class="badge-v ba">⚠ Ajustar</span></td>
+            <td style="font-size:12px;color:var(--tm)">Entrevistar especificamente condutores sobre desvios e autonomia</td>
+          </tr>
+          <tr>
+            <td><strong>Problema — Tempo de espera</strong><br><span style="font-size:12px;color:var(--tm)">O tempo de espera é dor suficientemente forte para o aluno procurar alternativa.</span></td>
+            <td style="font-size:13px;color:var(--tm)">"Foi a combinação de tempo de espera e ter um teste logo à primeira hora. A ansiedade de chegar atrasado foi o limite." — Entrevistado</td>
+            <td><span class="badge-v bv">✓ Validado</span></td>
+            <td style="font-size:12px;color:var(--tm)">Trigger emocional confirmado — explorar em comunicação</td>
+          </tr>
+          <tr>
+            <td><strong>Modelo de Receita</strong><br><span style="font-size:12px;color:var(--tm)">Os utilizadores aceitam uma pequena taxa de serviço para garantir curadoria e segurança.</span></td>
+            <td style="font-size:13px;color:var(--tm)">Disposição para pagar confirmada, condicionada à perceção de valor. A comunidade verificada é a justificação aceite para a taxa.</td>
+            <td><span class="badge-v bv">✓ Validado</span></td>
+            <td style="font-size:12px;color:var(--tm)">Comunicar a taxa como garantia de segurança, não como custo</td>
+          </tr>
+          <tr>
+            <td><strong>Frequência de Uso</strong><br><span style="font-size:12px;color:var(--tm)">A UniRide só é viável se garantir densidade de boleias e baixo tempo de espera.</span></td>
+            <td style="font-size:13px;color:var(--tm)">Identificado como risco elevado: a plataforma precisa de massa crítica de utilizadores na mesma área geográfica para funcionar.</td>
+            <td><span class="badge-v ba">⚠ Ajustar</span></td>
+            <td style="font-size:12px;color:var(--tm)">Lançar primeiro numa só universidade (SOM) para garantir densidade</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section class="section price-bg" id="preco">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-tag">Modelo de Receita</div>
+    <h2>Preço justo, validado pelo mercado</h2>
+    <p class="subtitle" style="margin:0 auto">Baseado diretamente no que os estudantes nos disseram estar dispostos a pagar nas entrevistas.</p>
+    <div class="price-card">
+      <div class="price-badge">Taxa de serviço por viagem</div>
+      <div class="price-main">2€ – 3€</div>
+      <div class="price-sub">total por viagem (taxa UniRide + partilha de combustível)</div>
+      <div class="price-compare">
+        <div class="pv bad"><div class="val">~15€</div><div class="lbl">Uber em hora de ponta</div></div>
+        <div class="pv bad"><div class="val">3–5€</div><div class="lbl">Autocarro + espera</div></div>
+        <div class="pv good"><div class="val">2–3€</div><div class="lbl">UniRide total</div></div>
+      </div>
+      <div class="price-insight">"Estaria disposto a pagar uma pequena taxa por viagem (0,50€ ou 1€), desde que o valor total da boleia continuasse a ser significativamente mais barato que um TVDE." — Estudante entrevistado, 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag">Testemunhos</div>
+    <h2>O que dizem os estudantes</h2>
+    <p class="subtitle">Experiências de quem já mudou a forma de se deslocar para a universidade.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Poupei mais de 80€ por mês. Agora faço a viagem com colegas do curso — em 25 minutos em vez de 1h20 de metro."</p>
+        <div class="test-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">MA</div>
+          <div class="author-info"><strong>Mariana A.</strong><span>Engenharia Informática, 3.º ano</span></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Como condutor, os passageiros cobrem quase toda a gasolina. Nunca mais vim sozinho e já fiz amigos que moram a 5 minutos de mim."</p>
+        <div class="test-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">RF</div>
+          <div class="author-info"><strong>Rodrigo F.</strong><span>Gestão, 2.º ano</span></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Saber que são todos estudantes verificados faz toda a diferença. Chego muito mais calma e pronta para as aulas do que vindo de autocarro."</p>
+        <div class="test-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">BC</div>
+          <div class="author-info"><strong>Beatriz C.</strong><span>Medicina, 1.º ano</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Chega mais rápido. Chega com quem conheces.</h2>
+  <p>Junta-te à UniRide e transforma a tua deslocação diária — por 2–3€ por viagem.</p>
+  <a href="#" class="btn-white">🚀 Criar conta gratuitamente</a>
+  <p style="margin-top:16px;font-size:13px;opacity:.65">Apenas para estudantes universitários. Verificação por e-mail institucional.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="fli"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><circle cx="20" cy="16" r="1"/></svg></div>
+          UniRide
+        </div>
+        <p class="footer-desc">Rede de mobilidade universitária segura. Mais rápido, mais económico, mais sustentável.</p>
+        <p style="font-size:12px;margin-top:10px;color:#6b7280">Projeto académico desenvolvido por</p>
+        <p style="font-size:13px;margin-top:4px;color:#fff;font-weight:600">Carolina Carneiro & Soraia Pereira</p>
+      </div>
+      <div class="footer-links">
+        <h4>Produto</h4>
+        <ul><li><a href="#">Como funciona</a></li><li><a href="#">Segurança</a></li><li><a href="#">Preços</a></li><li><a href="#">FAQ</a></li></ul>
+      </div>
+      <div class="footer-links">
+        <h4>Metodologia</h4>
+        <ul><li><a href="#">JTBD</a></li><li><a href="#">Blue Ocean</a></li><li><a href="#">BMC</a></li><li><a href="#">4 Forças</a></li></ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul><li><a href="#">Termos de Uso</a></li><li><a href="#">Privacidade</a></li><li><a href="#">Cookies</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 UniRide · Feito com 💚 por estudantes, para estudantes · Criado por <strong style="color:#fff">Carolina Carneiro</strong> & <strong style="color:#fff">Soraia Pereira</strong></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
